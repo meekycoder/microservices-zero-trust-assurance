@@ -1,0 +1,1 @@
+{"records": {"vault_balance_eur": 450000, "swift_routing": "ENABLED", "audit_status": "ACTIVE", "classification": "RESTRICTED-LEDGER"}}

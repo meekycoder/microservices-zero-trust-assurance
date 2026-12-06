@@ -1,0 +1,5 @@
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Sun, 06 Dec 2026 08:42:26 GMT
+
+{"records": {"vault_balance_eur": 450000, "swift_routing": "ENABLED", "audit_status": "ACTIVE", "classification": "RESTRICTED-LEDGER"}}

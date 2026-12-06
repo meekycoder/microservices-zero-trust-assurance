@@ -1,0 +1,54 @@
+{
+  "timestamp_utc": "2026-12-06T08:45:11.772087+00:00",
+  "overall_status": "PASS",
+  "checks": [
+    {
+      "control": "CIS-Docker: api-gateway Read-Only RootFS + Drop ALL Caps + Non-Root UID",
+      "expected": "true | [ALL] | 10001",
+      "actual": "true | [ALL] | 10001",
+      "pass": true
+    },
+    {
+      "control": "CIS-Docker: auth-service Read-Only RootFS + Drop ALL Caps + Non-Root UID",
+      "expected": "true | [ALL] | 10001",
+      "actual": "true | [ALL] | 10001",
+      "pass": true
+    },
+    {
+      "control": "CIS-Docker: ledger-service Read-Only RootFS + Drop ALL Caps + Non-Root UID",
+      "expected": "true | [ALL] | 10001",
+      "actual": "true | [ALL] | 10001",
+      "pass": true
+    },
+    {
+      "control": "Zero-Trust Gateway: Spoofed X-User-Role Header Blocked",
+      "expected": "HTTP 403",
+      "actual": "HTTP 403 | {\"error\": \"valid admin JWT required\"}",
+      "pass": true
+    },
+    {
+      "control": "Zero-Trust Auth: Self-Asserted Admin Privilege Escalation Blocked",
+      "expected": "role=user",
+      "actual": "role=user",
+      "pass": true
+    },
+    {
+      "control": "Zero-Trust RBAC: Non-Admin Valid JWT Denied at Gateway",
+      "expected": "HTTP 403",
+      "actual": "HTTP 403 | {\"error\": \"valid admin JWT required\"}",
+      "pass": true
+    },
+    {
+      "control": "East-West Microsegmentation: Unauthenticated Lateral Ledger Read Blocked",
+      "expected": "403 Zero-Trust policy denied",
+      "actual": "403 {\"error\": \"Zero-Trust policy denied\"}",
+      "pass": true
+    },
+    {
+      "control": "Authorized Zero-Trust Flow: Valid Admin JWT + Internal HMAC Token",
+      "expected": "HTTP 200 with vault_balance_eur",
+      "actual": "HTTP 200 | {\"records\": {\"vault_balance_eur\": 450000, \"swift_routing\": \"ENABLED\", \"audit_status\": \"ACTIVE\", \"classification\": \"RESTRICTED-LEDGER\"}}",
+      "pass": true
+    }
+  ]
+}

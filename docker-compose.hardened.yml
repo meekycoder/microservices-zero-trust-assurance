@@ -1,0 +1,59 @@
+services:
+  api-gateway:
+    build:
+      context: ./services/gateway
+      dockerfile: ../Dockerfile
+    container_name: api-gateway
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - ASSURANCE_MODE=hardened
+      - JWT_SECRET=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+      - INTERNAL_SVC_TOKEN=zt-internal-hmac-key-2026
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks:
+      zt_mesh:
+        ipv4_address: 172.29.10.10
+  auth-service:
+    build:
+      context: ./services/auth
+      dockerfile: ../Dockerfile
+    container_name: auth-service
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - ASSURANCE_MODE=hardened
+      - JWT_SECRET=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+    ports:
+      - "127.0.0.1:8001:8001"
+    networks:
+      zt_mesh:
+        ipv4_address: 172.29.10.20
+  ledger-service:
+    build:
+      context: ./services/ledger
+      dockerfile: ../Dockerfile
+    container_name: ledger-service
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - ASSURANCE_MODE=hardened
+      - INTERNAL_SVC_TOKEN=zt-internal-hmac-key-2026
+    networks:
+      zt_mesh:
+        ipv4_address: 172.29.10.30
+networks:
+  zt_mesh:
+    ipam:
+      config:
+        - subnet: 172.29.10.0/24

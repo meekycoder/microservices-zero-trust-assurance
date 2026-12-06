@@ -1,0 +1,40 @@
+services:
+  api-gateway:
+    build:
+      context: ./services/gateway
+      dockerfile: ../Dockerfile
+    container_name: api-gateway
+    environment:
+      - ASSURANCE_MODE=baseline
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks:
+      zt_mesh:
+        ipv4_address: 172.29.10.10
+  auth-service:
+    build:
+      context: ./services/auth
+      dockerfile: ../Dockerfile
+    container_name: auth-service
+    environment:
+      - ASSURANCE_MODE=baseline
+    ports:
+      - "127.0.0.1:8001:8001"
+    networks:
+      zt_mesh:
+        ipv4_address: 172.29.10.20
+  ledger-service:
+    build:
+      context: ./services/ledger
+      dockerfile: ../Dockerfile
+    container_name: ledger-service
+    environment:
+      - ASSURANCE_MODE=baseline
+    networks:
+      zt_mesh:
+        ipv4_address: 172.29.10.30
+networks:
+  zt_mesh:
+    ipam:
+      config:
+        - subnet: 172.29.10.0/24

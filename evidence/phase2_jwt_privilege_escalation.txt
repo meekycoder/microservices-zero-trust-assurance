@@ -1,0 +1,1 @@
+{"token": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJzdWIiOiAiYXR0YWNrZXIiLCAicm9sZSI6ICJhZG1pbiJ9.PmqeY1WLCB7UQXMld0i_T7CxlTMz94P3kCEpzHCYGZs", "role": "admin"}
