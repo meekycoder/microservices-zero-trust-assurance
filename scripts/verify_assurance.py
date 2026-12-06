@@ -34,7 +34,7 @@ py_probe = "import urllib.request, urllib.error\ntry: urllib.request.urlopen('ht
 _, out4 = sh(["docker", "exec", "auth-service", "python3", "-c", py_probe])
 checks.append({"control": "East-West Microsegmentation: Unauthenticated Lateral Ledger Read Blocked", "expected": "403 Zero-Trust policy denied", "actual": out4, "pass": "403" in out4})
 
-sec = b"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+sec = b"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"  # local testbed fixture
 b64 = lambda x: base64.urlsafe_b64encode(x).rstrip(b"=").decode()
 h, d = b64(b"{\"alg\":\"HS256\",\"typ\":\"JWT\"}"), b64(b"{\"sub\":\"auditor\",\"role\":\"admin\"}")
 adm_tok = f"{h}.{d}.{b64(hmac.new(sec, f"{h}.{d}".encode(), hashlib.sha256).digest())}"
